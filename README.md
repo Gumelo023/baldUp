@@ -71,6 +71,7 @@ cd backend
 cp .env.example .env      # edite com usuário/senha do seu MySQL
 npm install
 npm run db:init           # cria o banco "baldup" e todas as tabelas
+npm run db:seed           # (opcional) enche o site de carecas de exemplo
 npm run dev               # API em http://localhost:3001
 ```
 Teste: abra `http://localhost:3001/api/health` → `{"status":"brilhando ✨"}`
@@ -82,6 +83,17 @@ cp .env.example .env
 npm install
 npm run dev               # site em http://localhost:5173
 ```
+
+### 4. Dados de exemplo (para a apresentação)
+`npm run db:seed` (ou abrir `backend/database/seed.sql` no Workbench e executar ⚡) cria 13 carecas
+fictícios com foto, bio, tempo de careca, brilho e lâmina preferida, mais posts com imagem, curtidas,
+reações, comentários, seguidores, 5 grupos, conversas no chat, notificações e algumas denúncias.
+
+- Login de qualquer um: `<apelido>@baldup.seed` / `careca123` (ex.: `lustroso@baldup.seed`, o 1º do ranking)
+- Admin de exemplo: `lisandro@baldup.seed` / `careca123`
+- Quem já tem conta ganha seguidores, curtidas e uma mensagem de boas-vindas do Seu Lustroso.
+- Pode rodar de novo quando quiser: só os usuários `@baldup.seed` são apagados e recriados.
+- As fotos ficam em `frontend/public/seed/`.
 
 ## 🗺️ Funcionalidades
 
