@@ -1,26 +1,39 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
+import RequireAuth from './components/RequireAuth.jsx';
+import { useAuth } from './context/AuthContext.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Feed from './pages/Feed.jsx';
 import Profile from './pages/Profile.jsx';
+import EditProfile from './pages/EditProfile.jsx';
+import Groups from './pages/Groups.jsx';
+import GroupPage from './pages/GroupPage.jsx';
+import Chat from './pages/Chat.jsx';
+import Admin from './pages/Admin.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 
 export default function App() {
+  const { user } = useAuth();
+  const priv = (el, admin) => <RequireAuth admin={admin}>{el}</RequireAuth>;
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={user ? <Navigate to="/feed" replace /> : <Home />} />
           <Route path="/entrar" element={<Login />} />
           <Route path="/cadastro" element={<Register />} />
-          <Route path="/feed" element={<Feed />} />
-          <Route path="/perfil/:id" element={<Profile />} />
-          <Route path="/chat" element={<ComingSoon title="Chat privado" />} />
-          <Route path="/grupos" element={<ComingSoon title="Grupos e comunidades" />} />
-          <Route path="/admin" element={<ComingSoon title="Painel admin" />} />
+          <Route path="/feed" element={priv(<Feed />)} />
+          <Route path="/perfil/editar" element={priv(<EditProfile />)} />
+          <Route path="/perfil/:id" element={priv(<Profile />)} />
+          <Route path="/grupos" element={priv(<Groups />)} />
+          <Route path="/grupos/:id" element={priv(<GroupPage />)} />
+          <Route path="/chat" element={priv(<Chat />)} />
+          <Route path="/chat/:userId" element={priv(<Chat />)} />
+          <Route path="/admin" element={priv(<Admin />, true)} />
           <Route path="*" element={<ComingSoon title="Página não encontrada" emoji="🫥" />} />
         </Routes>
       </main>

@@ -1,22 +1,28 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { api, setToken } from '../services/api.js';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Register() {
+  const { user, register } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  if (user && !sending) return <Navigate to="/feed" replace />;
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    setSending(true);
     try {
-      const { token } = await api('/auth/register', { method: 'POST', body: form });
-      setToken(token);
-      navigate('/feed');
+      await register(form.name, form.email, form.password);
+      // Manda completar o perfil logo de cara
+      navigate('/perfil/editar?novo=1', { replace: true });
     } catch (err) {
       setError(err.message);
+      setSending(false);
     }
   }
 
@@ -25,12 +31,12 @@ export default function Register() {
       <h1 className="text-3xl font-extrabold mb-1">Criar conta</h1>
       <p className="text-careca/70 mb-6">Cabelo não é requisito. Muito pelo contrário. 😄</p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <input className="input" placeholder="Nome" required value={form.name} onChange={set('name')} />
-        <input className="input" type="email" placeholder="E-mail" required value={form.email} onChange={set('email')} />
+        <input className="input" placeholder="Nome" required value={form.name} onChange={set('name')} autoComplete="name" />
+        <input className="input" type="email" placeholder="E-mail" required value={form.email} onChange={set('email')} autoComplete="email" />
         <input className="input" type="password" placeholder="Senha (mín. 6)" minLength={6} required
-          value={form.password} onChange={set('password')} />
+          value={form.password} onChange={set('password')} autoComplete="new-password" />
         {error && <p className="text-red-600 text-sm">{error}</p>}
-        <button className="btn-brilho">Cadastrar</button>
+        <button className="btn-brilho" disabled={sending}>{sending ? 'Criando...' : 'Cadastrar'}</button>
       </form>
       <p className="text-sm mt-4 text-center">
         Já tem conta? <Link to="/entrar" className="font-semibold underline">Entrar</Link>
