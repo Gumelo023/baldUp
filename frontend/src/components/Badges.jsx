@@ -36,7 +36,7 @@ export default function Badges({ userId, isMe }) {
         {badges.map((b) => (
           <li key={b.id} title={b.description}
             className={`rounded-xl border-2 p-3 flex flex-col items-center text-center gap-1 ${
-              b.earned ? 'border-careca bg-brilho/25 shadow-[2px_2px_0_#111111]' : 'border-dashed border-careca/30 bg-creme'
+              b.earned ? 'border-careca bg-brilho/25 shadow-duro-sm' : 'border-dashed border-careca/30 bg-creme'
             }`}>
             <span className={`text-3xl ${b.earned ? '' : 'grayscale opacity-40'}`} aria-hidden="true">{b.emoji}</span>
             <span className={`font-bold text-sm leading-tight ${b.earned ? '' : 'text-careca/60'}`}>{b.name}</span>

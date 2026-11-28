@@ -47,7 +47,7 @@ export function NotificationItem({ n, myId, onOpen }) {
       >
         <div className="relative">
           <Avatar user={{ name: n.actor_name, avatar_url: n.actor_avatar }} size={40} />
-          <span className="absolute -bottom-1 -right-1 text-sm leading-none bg-white rounded-full p-0.5 border border-careca">
+          <span className="absolute -bottom-1 -right-1 text-sm leading-none bg-superficie rounded-full p-0.5 border border-careca">
             {emoji}
           </span>
         </div>

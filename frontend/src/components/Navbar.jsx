@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import Avatar from './Avatar.jsx';
 import NotificationBell from './NotificationBell.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Navbar() {
@@ -26,7 +27,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="bg-careca text-creme sticky top-0 z-20">
+    <header className="tinta-fixa bg-careca text-creme sticky top-0 z-20 dark:border-b-2 dark:border-brilho/40">
       <nav className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link to={user ? '/feed' : '/'} aria-label="Início"><Logo size={36} /></Link>
 
@@ -36,6 +37,7 @@ export default function Navbar() {
               {links.map((l) => <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>)}
             </div>
           )}
+          <ThemeToggle />
           {user && <NotificationBell />}
           <div className="hidden md:flex items-center">
             {user ? (

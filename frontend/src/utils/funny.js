@@ -28,3 +28,18 @@ export const EMPTY = [
 export function frase(lista) {
   return lista[Math.floor(Math.random() * lista.length)];
 }
+
+// Piadinhas do botão de tema
+export const TEMA_ESCURO = [
+  'Luz apagada. Agora a sua careca é a lanterna 🔦',
+  'Modo careca à noite: o brilho fica por sua conta 🌙',
+  'Economizando energia: sua cúpula ilumina a sala ✨',
+  'Escureceu! Os vizinhos acham que é a lua 🌕',
+];
+
+export const TEMA_CLARO = [
+  'Luz acesa! Óculos escuros recomendados 😎',
+  'Brilho no talo. Cuidado com o reflexo! ☀️',
+  'Acendeu! Teve gente que ficou cega no feed 🕶️',
+  'Bom dia, cúpula! Protetor solar fator 100 🧴',
+];
