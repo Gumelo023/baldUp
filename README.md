@@ -40,8 +40,9 @@ baldUp/
 ├── frontend/            # React + Vite + Tailwind
 │   ├── public/          # logo.svg
 │   └── src/
-│       ├── components/  # Navbar, Logo, PostCard
-│       ├── pages/       # Home, Login, Cadastro, Feed, Perfil, ...
+│       ├── components/  # Navbar, PostCard, Comments, PostComposer...
+│       ├── context/     # AuthContext (sessão do usuário)
+│       ├── pages/       # Home, Login, Cadastro, Feed, Perfil, Grupos, Chat, Admin
 │       └── services/    # cliente da API
 └── backend/             # Node + Express
     ├── database/        # schema.sql
@@ -84,42 +85,59 @@ npm run dev               # site em http://localhost:5173
 
 ## 🗺️ Funcionalidades
 
-| Funcionalidade                                    | Status          |
-|---------------------------------------------------|-----------------|
-| Cadastro e login (e-mail/senha)                   | ✅ Base pronta   |
-| Perfil (foto, nome, bio, tempo de careca, brilho, preferência) | 🟡 Visualização pronta, edição na API |
-| Feed com posts de texto                           | ✅ Base pronta   |
-| Posts com foto (upload)                           | 🚧 A fazer       |
-| Curtidas, comentários e reações engraçadas        | 🟡 API pronta, falta ligar no front |
-| Seguir / recomendação por preferência             | 🟡 API pronta, falta ligar no front |
-| Chat privado                                      | 🚧 Tabelas criadas |
-| Grupos e comunidades                              | 🚧 Tabelas criadas |
-| Painel admin / moderação                          | 🚧 Tabelas criadas |
+| Funcionalidade | Status |
+|---|---|
+| Cadastro, login e sessão (JWT) | ✅ |
+| Perfil: foto, nome, bio, tempo de careca, nível de brilho, preferência (gillete/maquininha/navalha) | ✅ |
+| Feed "Todos" e "Seguindo" com posts de texto e foto | ✅ |
+| Curtidas, comentários e reações engraçadas (✨ brilhou, 🪞 reflexo, 🧽 lustrado, 😎 cegou, 🌬️ vento na nuca) | ✅ |
+| Seguir e recomendações de carecas com a mesma preferência | ✅ |
+| Chat privado (atualiza a cada 3 s) | ✅ |
+| Grupos e comunidades (criar, entrar, sair, postar no grupo) | ✅ |
+| Denúncias + painel admin (estatísticas, moderar denúncias, banir, promover admin) | ✅ |
 
-## 🔌 Endpoints principais
+Fotos enviadas ficam em `backend/uploads/` (máx. 5 MB, JPG/PNG/GIF/WEBP).
 
-| Método | Rota                          | Descrição                       |
-|--------|-------------------------------|---------------------------------|
-| POST   | `/api/auth/register`          | Cadastro                        |
-| POST   | `/api/auth/login`             | Login (retorna JWT)             |
-| GET    | `/api/auth/me`                | Usuário logado                  |
-| GET    | `/api/users/:id`              | Perfil público                  |
-| PUT    | `/api/users/me`               | Editar perfil                   |
-| POST   | `/api/users/:id/follow`       | Seguir                          |
-| GET    | `/api/users/recommendations`  | Carecas com a mesma preferência |
-| GET    | `/api/posts`                  | Feed                            |
-| POST   | `/api/posts`                  | Criar post                      |
-| POST   | `/api/posts/:id/like`         | Curtir / descurtir              |
-| POST   | `/api/posts/:id/react`        | Reagir (brilhou, reflexo, lustrado, cegou, vento_na_nuca) |
-| GET/POST | `/api/posts/:id/comments`   | Comentários                     |
+## 👑 Virar admin
 
-Rotas de chat, grupos e admin já existem e respondem `501` até serem implementadas.
-
-### Virar admin
-Depois de se cadastrar, rode no MySQL:
+Cadastre-se pelo site e rode no MySQL (Workbench ou terminal):
 ```sql
 UPDATE baldup.users SET role = 'admin' WHERE email = 'seu@email.com';
 ```
+Recarregue a página: o menu **Admin** aparece. Pelo painel você também pode promover outros usuários.
+
+## 🔌 Endpoints da API
+
+Todas as rotas começam com `/api`. 🔒 = precisa estar logado (header `Authorization: Bearer <token>`).
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/auth/register` · `/auth/login` | Cadastro / login (retornam o token) |
+| GET 🔒 | `/auth/me` | Usuário logado |
+| POST 🔒 | `/upload` | Envia imagem (campo `file`), retorna `{ url }` |
+| GET | `/users?q=` | Buscar usuários |
+| GET | `/users/:id` · `/users/:id/posts` | Perfil e posts de um usuário |
+| PUT 🔒 | `/users/me` | Editar perfil |
+| POST/DELETE 🔒 | `/users/:id/follow` | Seguir / deixar de seguir |
+| GET 🔒 | `/users/recommendations` | Carecas recomendados |
+| GET | `/posts` (`?following=1`) | Feed |
+| POST 🔒 | `/posts` | Criar post (`content`, `image_url`, `group_id`) |
+| DELETE 🔒 | `/posts/:id` | Apagar post (dono ou admin) |
+| POST 🔒 | `/posts/:id/like` · `/posts/:id/react` | Curtir / reagir (`type`) |
+| GET/POST 🔒 | `/posts/:id/comments` | Listar / comentar |
+| GET/POST 🔒 | `/groups` | Listar / criar grupos |
+| GET | `/groups/:id` · `/groups/:id/posts` · `/groups/:id/members` | Detalhes do grupo |
+| POST/DELETE 🔒 | `/groups/:id/join` | Entrar / sair |
+| GET 🔒 | `/chats` | Minhas conversas |
+| GET/POST 🔒 | `/chats/:userId/messages` | Ler / enviar mensagens |
+| POST 🔒 | `/reports` | Denunciar (`target_type`, `target_id`, `reason`) |
+| 👑 | `/admin/stats`, `/admin/reports`, `/admin/users`, `/admin/content/:type/:id` | Painel admin |
+
+## 🆘 Problemas comuns
+
+- **`Access denied for user 'root'@'localhost'`**: a senha em `backend/.env` não é a do seu MySQL. Teste entrar no MySQL Workbench com ela, corrija o `.env` e reinicie o backend (Ctrl+C e `npm run dev`).
+- **`Unknown database 'baldup'` / tabela não existe**: rode `npm run db:init` ou abra `backend/database/schema.sql` no Workbench e execute (⚡).
+- **Site diz "Não consegui falar com o servidor"**: o backend não está rodando na porta 3001.
 
 ## 🤝 Como contribuir (grupo)
 

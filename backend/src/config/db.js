@@ -10,4 +10,5 @@ export const pool = mysql.createPool({
   database: process.env.DB_NAME || 'baldup',
   waitForConnections: true,
   connectionLimit: 10,
+  dateStrings: ['DATE'], // datas (ex.: bald_since) chegam como 'AAAA-MM-DD'
 });
