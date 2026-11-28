@@ -139,3 +139,20 @@ CREATE TABLE IF NOT EXISTS reports (
   FOREIGN KEY (reporter_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (resolved_by) REFERENCES users(id) ON DELETE SET NULL
 );
+
+-- ---------- Notificações ----------
+CREATE TABLE IF NOT EXISTS notifications (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  user_id       INT NOT NULL COMMENT 'Quem recebe',
+  actor_id      INT NOT NULL COMMENT 'Quem fez a ação',
+  type          ENUM('like', 'reaction', 'comment', 'follow', 'message') NOT NULL,
+  post_id       INT NULL,
+  reaction_type VARCHAR(20) NULL,
+  preview       VARCHAR(140) NULL COMMENT 'Trecho do comentário ou da mensagem',
+  read_at       TIMESTAMP NULL,
+  created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id)  REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (post_id)  REFERENCES posts(id) ON DELETE CASCADE,
+  INDEX idx_notif_user (user_id, read_at, created_at)
+);

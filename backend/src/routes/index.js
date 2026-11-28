@@ -7,6 +7,7 @@ import * as posts from '../controllers/postController.js';
 import * as groups from '../controllers/groupController.js';
 import * as chat from '../controllers/chatController.js';
 import * as admin from '../controllers/adminController.js';
+import * as notifications from '../controllers/notificationController.js';
 import { upload } from '../controllers/uploadController.js';
 import * as ranking from '../controllers/rankingController.js';
 
@@ -60,6 +61,12 @@ router.delete('/groups/:id/join', requireAuth, h(groups.leaveGroup));
 router.get('/chats', requireAuth, h(chat.listConversations));
 router.get('/chats/:userId/messages', requireAuth, h(chat.getMessages));
 router.post('/chats/:userId/messages', requireAuth, h(chat.sendMessage));
+
+// Notificações
+router.get('/notifications', requireAuth, h(notifications.list));
+router.get('/notifications/unread-count', requireAuth, h(notifications.unreadCount));
+router.patch('/notifications/read-all', requireAuth, h(notifications.markAllRead));
+router.patch('/notifications/:id/read', requireAuth, h(notifications.markRead));
 
 // Denúncias e painel admin
 router.post('/reports', requireAuth, h(admin.createReport));

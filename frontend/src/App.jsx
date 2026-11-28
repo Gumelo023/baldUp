@@ -12,6 +12,7 @@ import Groups from './pages/Groups.jsx';
 import GroupPage from './pages/GroupPage.jsx';
 import Chat from './pages/Chat.jsx';
 import Admin from './pages/Admin.jsx';
+import Notifications from './pages/Notifications.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 import Ranking from './pages/Ranking.jsx';
 
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/ranking" element={priv(<Ranking />)} />
           <Route path="/chat" element={priv(<Chat />)} />
           <Route path="/chat/:userId" element={priv(<Chat />)} />
+          <Route path="/notificacoes" element={priv(<Notifications />)} />
           <Route path="/admin" element={priv(<Admin />, true)} />
           <Route path="*" element={<ComingSoon title="Página não encontrada" emoji="🫥" />} />
         </Routes>

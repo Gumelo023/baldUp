@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import Avatar from './Avatar.jsx';
+import NotificationBell from './NotificationBell.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Navbar() {
@@ -29,23 +30,29 @@ export default function Navbar() {
       <nav className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link to={user ? '/feed' : '/'} aria-label="Início"><Logo size={36} /></Link>
 
-        <div className="hidden md:flex items-center gap-1">
-          {user && links.map((l) => <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>)}
-          {user ? (
-            <>
-              <Link to={`/perfil/${user.id}`} className="ml-3 flex items-center gap-2 hover:text-brilho" title="Meu perfil">
-                <Avatar user={user} size={34} className="!border-creme" />
-              </Link>
-              <button onClick={sair} className="ml-2 text-sm text-creme/70 hover:text-brilho">Sair</button>
-            </>
-          ) : (
-            <Link to="/entrar" className="btn-brilho ml-3 !py-1.5">Entrar</Link>
+        <div className="flex items-center gap-1">
+          {user && (
+            <div className="hidden md:flex items-center gap-1 mr-2">
+              {links.map((l) => <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>)}
+            </div>
           )}
+          {user && <NotificationBell />}
+          <div className="hidden md:flex items-center">
+            {user ? (
+              <>
+                <Link to={`/perfil/${user.id}`} className="ml-2 flex items-center gap-2 hover:text-brilho" title="Meu perfil">
+                  <Avatar user={user} size={34} className="!border-creme" />
+                </Link>
+                <button onClick={sair} className="ml-3 text-sm text-creme/70 hover:text-brilho">Sair</button>
+              </>
+            ) : (
+              <Link to="/entrar" className="btn-brilho ml-3 !py-1.5">Entrar</Link>
+            )}
+          </div>
+          <button className="md:hidden text-2xl w-10 h-10" onClick={() => setOpen(!open)} aria-label="Menu">
+            {open ? '✕' : '☰'}
+          </button>
         </div>
-
-        <button className="md:hidden text-2xl w-10 h-10" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? '✕' : '☰'}
-        </button>
       </nav>
 
       {open && (

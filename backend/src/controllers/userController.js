@@ -1,4 +1,5 @@
 import { pool } from '../config/db.js';
+import { notify, unnotify } from './notificationController.js';
 
 const PUBLIC_FIELDS = `u.id, u.name, u.avatar_url, u.bio, u.bald_since, u.shine_level, u.shave_preference, u.created_at`;
 const PREFS = ['gillete', 'maquininha', 'navalha'];
@@ -57,12 +58,14 @@ export async function follow(req, res) {
   if (Number(req.params.id) === req.user.id) {
     return res.status(400).json({ error: 'Seguir a si mesmo? Nem o espelho faz isso.' });
   }
-  await pool.query('INSERT IGNORE INTO follows (follower_id, following_id) VALUES (?, ?)', [req.user.id, req.params.id]);
+  const [r] = await pool.query('INSERT IGNORE INTO follows (follower_id, following_id) VALUES (?, ?)', [req.user.id, req.params.id]);
+  if (r.affectedRows) await notify({ userId: Number(req.params.id), actorId: req.user.id, type: 'follow' });
   res.json({ following: true });
 }
 
 export async function unfollow(req, res) {
-  await pool.query('DELETE FROM follows WHERE follower_id = ? AND following_id = ?', [req.user.id, req.params.id]);
+  const [r] = await pool.query('DELETE FROM follows WHERE follower_id = ? AND following_id = ?', [req.user.id, req.params.id]);
+  if (r.affectedRows) await unnotify({ userId: Number(req.params.id), actorId: req.user.id, type: 'follow' });
   res.json({ following: false });
 }
 

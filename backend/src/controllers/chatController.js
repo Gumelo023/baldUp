@@ -1,4 +1,5 @@
 import { pool } from '../config/db.js';
+import { notify, markMessagesRead } from './notificationController.js';
 
 // Conversa sempre guardada com o menor id em user_a_id, para não duplicar
 async function findOrCreateConversation(me, other) {
@@ -43,6 +44,7 @@ export async function getMessages(req, res) {
     'UPDATE messages SET read_at = NOW() WHERE conversation_id = ? AND sender_id <> ? AND read_at IS NULL',
     [convId, me]
   );
+  await markMessagesRead(me, other);
   res.json({ user: otherUser, messages });
 }
 
@@ -62,5 +64,6 @@ export async function sendMessage(req, res) {
     [convId, me, content]
   );
   const [[msg]] = await pool.query('SELECT id, sender_id, content, created_at FROM messages WHERE id = ?', [r.insertId]);
+  await notify({ userId: other, actorId: me, type: 'message', preview: content });
   res.status(201).json(msg);
 }
