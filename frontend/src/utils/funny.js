@@ -1,0 +1,30 @@
+// Frases engraçadas para carregamentos e estados vazios.
+// Para adicionar mais, é só colocar na lista certa.
+
+export const LOADING = [
+  'Polindo a cúpula... ✨',
+  'Passando cera de carro na careca...',
+  'Ajustando o reflexo do sol...',
+  'Tirando a poeira da testa estendida...',
+  'Calibrando o nível de brilho...',
+  'Afiando a navalha...',
+  'Carregando a maquininha...',
+  'Procurando o último fio rebelde...',
+  'Lustrando até ver o próprio reflexo...',
+  'Aplicando protetor solar fator 100...',
+  'Contando os fios... pronto, zero.',
+  'Desembaçando a careca...',
+];
+
+export const EMPTY = [
+  'Tá mais liso que careca recém-raspada. 🥚',
+  'Nada por aqui. Nem um fio.',
+  'Vazio igual o pente de um careca. 🪮',
+  'Silêncio total. Dá pra ouvir o vento na nuca. 🌬️',
+  'Aqui não tem nada, só o reflexo da sua tela. 🪞',
+  'Deserto. Tá mais vazio que a gaveta de shampoo de um careca.',
+];
+
+export function frase(lista) {
+  return lista[Math.floor(Math.random() * lista.length)];
+}

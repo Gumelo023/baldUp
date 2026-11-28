@@ -13,6 +13,7 @@ import GroupPage from './pages/GroupPage.jsx';
 import Chat from './pages/Chat.jsx';
 import Admin from './pages/Admin.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
+import Ranking from './pages/Ranking.jsx';
 
 export default function App() {
   const { user } = useAuth();
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/perfil/:id" element={priv(<Profile />)} />
           <Route path="/grupos" element={priv(<Groups />)} />
           <Route path="/grupos/:id" element={priv(<GroupPage />)} />
+          <Route path="/ranking" element={priv(<Ranking />)} />
           <Route path="/chat" element={priv(<Chat />)} />
           <Route path="/chat/:userId" element={priv(<Chat />)} />
           <Route path="/admin" element={priv(<Admin />, true)} />

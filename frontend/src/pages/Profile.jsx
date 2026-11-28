@@ -7,6 +7,9 @@ import Avatar from '../components/Avatar.jsx';
 import FollowButton from '../components/FollowButton.jsx';
 import PostCard from '../components/PostCard.jsx';
 import ReportButton from '../components/ReportButton.jsx';
+import Badges from '../components/Badges.jsx';
+import Loading from '../components/Loading.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 
 function ShineMeter({ level }) {
   return (
@@ -35,7 +38,7 @@ export default function Profile() {
   }, [id]);
 
   if (error) return <p className="text-center text-red-600 py-10">{error}</p>;
-  if (!user) return <p className="text-center py-10">Polindo o perfil... ✨</p>;
+  if (!user) return <Loading />;
 
   const pref = PREFS[user.shave_preference];
 
@@ -82,10 +85,14 @@ export default function Profile() {
         {!isMe && <div className="mt-3 text-right"><ReportButton type="user" id={user.id} /></div>}
       </section>
 
+      <Badges userId={user.id} isMe={isMe} />
+
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-bold">Posts</h2>
-        {posts === null && <p className="text-careca/60">Carregando...</p>}
-        {posts?.length === 0 && <p className="text-careca/60">{isMe ? 'Você ainda não postou nada.' : 'Nenhum post ainda.'}</p>}
+        {posts === null && <Loading />}
+        {posts?.length === 0 && (
+          <EmptyState>{isMe ? 'Você ainda não postou nada. Seu primeiro post já vale um selo! 🐣' : 'Esse careca ainda não postou nada.'}</EmptyState>
+        )}
         {posts?.map((p) => (
           <PostCard key={p.id} post={p} onDeleted={(pid) => setPosts((l) => l.filter((x) => x.id !== pid))} />
         ))}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../services/api.js';
+import Loading from '../components/Loading.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import Avatar from '../components/Avatar.jsx';
 import PostCard from '../components/PostCard.jsx';
@@ -42,7 +44,7 @@ export default function GroupPage() {
   }
 
   if (error && !group) return <p className="text-center text-red-600 py-10">{error}</p>;
-  if (!group) return <p className="text-center py-10">Carregando grupo...</p>;
+  if (!group) return <Loading />;
   const isOwner = group.owner_id === user.id;
 
   return (
@@ -75,7 +77,8 @@ export default function GroupPage() {
           <p className="card text-center text-careca/70">Entre no grupo para postar aqui. 🔒</p>
         )}
 
-        {posts?.length === 0 && <p className="text-center text-careca/60 py-8">Nenhum post no grupo ainda.</p>}
+        {posts === null && <Loading />}
+        {posts?.length === 0 && <EmptyState>Nenhum post no grupo ainda. Quebra o gelo (e reflete a luz)!</EmptyState>}
         {posts?.map((p) => (
           <PostCard key={p.id} post={p} onDeleted={(pid) => setPosts((l) => l.filter((x) => x.id !== pid))} />
         ))}
