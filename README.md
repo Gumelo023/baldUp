@@ -95,6 +95,7 @@ npm run dev               # site em http://localhost:5173
 | Chat privado (atualiza a cada 3 s) | ✅ |
 | Grupos e comunidades (criar, entrar, sair, postar no grupo) | ✅ |
 | Denúncias + painel admin (estatísticas, moderar denúncias, banir, promover admin) | ✅ |
+| Notificações 🔔 de curtidas, reações, comentários, novos seguidores e mensagens (atualiza a cada 20 s) | ✅ |
 
 Fotos enviadas ficam em `backend/uploads/` (máx. 5 MB, JPG/PNG/GIF/WEBP).
 
@@ -130,8 +131,19 @@ Todas as rotas começam com `/api`. 🔒 = precisa estar logado (header `Authori
 | POST/DELETE 🔒 | `/groups/:id/join` | Entrar / sair |
 | GET 🔒 | `/chats` | Minhas conversas |
 | GET/POST 🔒 | `/chats/:userId/messages` | Ler / enviar mensagens |
+| GET 🔒 | `/notifications` (`?limit=&before=`) · `/notifications/unread-count` | Minhas notificações / contador do sininho |
+| PATCH 🔒 | `/notifications/:id/read` · `/notifications/read-all` | Marcar uma / todas como lidas |
 | POST 🔒 | `/reports` | Denunciar (`target_type`, `target_id`, `reason`) |
 | 👑 | `/admin/stats`, `/admin/reports`, `/admin/users`, `/admin/content/:type/:id` | Painel admin |
+
+## 🗄️ Atualizando um banco que já existe
+
+Quando uma funcionalidade nova cria tabelas, ela vem com um arquivo em `backend/database/migrations/`.
+Se você já tinha criado o banco antes, rode o arquivo novo uma vez (Workbench ⚡ ou
+`mysql -u root -p baldup < backend/database/migrations/<arquivo>.sql`). Rodar `npm run db:init` de novo
+também funciona: o schema só cria o que ainda não existe.
+
+- `2026-11-28-notificacoes.sql`: tabela `notifications` (sininho 🔔).
 
 ## 🆘 Problemas comuns
 

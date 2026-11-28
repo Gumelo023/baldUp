@@ -1,5 +1,6 @@
 import { pool } from '../config/db.js';
 import { POST_SELECT, REACTIONS, withReactions } from './postHelpers.js';
+import { notifyPostOwner, unnotifyPostOwner } from './notificationController.js';
 
 export { REACTIONS };
 
@@ -57,6 +58,9 @@ export async function toggleLike(req, res) {
   const [r] = await pool.query('DELETE FROM post_likes WHERE post_id = ? AND user_id = ?', [req.params.id, req.user.id]);
   if (!r.affectedRows) {
     await pool.query('INSERT INTO post_likes (post_id, user_id) VALUES (?, ?)', [req.params.id, req.user.id]);
+    await notifyPostOwner({ postId: req.params.id, actorId: req.user.id, type: 'like' });
+  } else {
+    await unnotifyPostOwner({ postId: req.params.id, actorId: req.user.id, type: 'like' });
   }
   const [[{ likes }]] = await pool.query('SELECT COUNT(*) AS likes FROM post_likes WHERE post_id = ?', [req.params.id]);
   res.json({ liked: !r.affectedRows, likes: Number(likes) });
@@ -76,6 +80,9 @@ export async function react(req, res) {
        ON DUPLICATE KEY UPDATE type = VALUES(type)`,
       [req.params.id, req.user.id, type]
     );
+    await notifyPostOwner({ postId: req.params.id, actorId: req.user.id, type: 'reaction', reactionType: type });
+  } else {
+    await unnotifyPostOwner({ postId: req.params.id, actorId: req.user.id, type: 'reaction' });
   }
   const [post] = await withReactions([{ id: Number(req.params.id) }], req.user.id);
   res.json({ reactions: post.reactions, my_reaction: post.my_reaction });
@@ -104,6 +111,7 @@ export async function addComment(req, res) {
      FROM comments c JOIN users u ON u.id = c.user_id WHERE c.id = ?`,
     [r.insertId]
   );
+  await notifyPostOwner({ postId: req.params.id, actorId: req.user.id, type: 'comment', preview: content });
   res.status(201).json(comment);
 }
 

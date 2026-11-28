@@ -28,3 +28,12 @@
     @apply w-full rounded-xl border-2 border-careca bg-white px-4 py-2.5 outline-none focus:ring-4 focus:ring-brilho/50;
   }
 }
+
+/* Sininho balançando quando chega notificação */
+@keyframes sininho {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-14deg); }
+  60% { transform: rotate(9deg); }
+  80% { transform: rotate(-5deg); }
+}
