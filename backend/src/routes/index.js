@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { requireAuth, optionalAuth, requireAdmin } from '../middlewares/auth.js';
 import { uploadImage } from '../middlewares/upload.js';
 import * as auth from '../controllers/authController.js';
+import * as passwordReset from '../controllers/passwordResetController.js';
 import * as users from '../controllers/userController.js';
 import * as posts from '../controllers/postController.js';
 import * as groups from '../controllers/groupController.js';
@@ -20,6 +21,11 @@ const h = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(
 router.post('/auth/register', h(auth.register));
 router.post('/auth/login', h(auth.login));
 router.get('/auth/me', requireAuth, h(auth.me));
+
+// Esqueci minha senha
+router.post('/auth/forgot-password', h(passwordReset.forgotPassword));
+router.get('/auth/reset-password', h(passwordReset.checkResetToken));
+router.post('/auth/reset-password', h(passwordReset.resetPassword));
 
 // Upload de imagens (avatar, posts, capa de grupo)
 router.post('/upload', requireAuth, uploadImage, upload);

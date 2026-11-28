@@ -35,6 +35,9 @@ export default function Login() {
           value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <input className="input" type="password" placeholder="Senha" required autoComplete="current-password"
           value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        <Link to="/esqueci-senha" className="text-sm font-semibold underline self-end -mt-2">
+          Esqueci minha senha
+        </Link>
         {error && <p className="text-red-600 text-sm">{error}</p>}
         <button className="btn-brilho" disabled={sending}>{sending ? 'Entrando...' : 'Entrar'}</button>
       </form>

@@ -95,9 +95,12 @@ npm run dev               # site em http://localhost:5173
 | Chat privado (atualiza a cada 3 s) | ✅ |
 | Grupos e comunidades (criar, entrar, sair, postar no grupo) | ✅ |
 | Denúncias + painel admin (estatísticas, moderar denúncias, banir, promover admin) | ✅ |
+| Esqueci minha senha: link por e-mail que vale 1 hora (sem SMTP no `.env`, o link aparece no console do backend) | ✅ |
 | Notificações 🔔 de curtidas, reações, comentários, novos seguidores e mensagens (atualiza a cada 20 s) | ✅ |
 
 Fotos enviadas ficam em `backend/uploads/` (máx. 5 MB, JPG/PNG/GIF/WEBP).
+
+**E-mail de "esqueci minha senha":** preencha `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` e `MAIL_FROM` no `backend/.env` (no Gmail, use uma *senha de app*). Deixando `SMTP_HOST` vazio, nada é enviado e o link aparece no terminal do backend, ótimo para testar.
 
 ## 👑 Virar admin
 
@@ -115,6 +118,8 @@ Todas as rotas começam com `/api`. 🔒 = precisa estar logado (header `Authori
 |---|---|---|
 | POST | `/auth/register` · `/auth/login` | Cadastro / login (retornam o token) |
 | GET 🔒 | `/auth/me` | Usuário logado |
+| POST | `/auth/forgot-password` | Envia o link de nova senha para o e-mail |
+| GET · POST | `/auth/reset-password` | Confere o token / salva a nova senha |
 | POST 🔒 | `/upload` | Envia imagem (campo `file`), retorna `{ url }` |
 | GET | `/users?q=` | Buscar usuários |
 | GET | `/users/:id` · `/users/:id/posts` | Perfil e posts de um usuário |
