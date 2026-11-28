@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api.js';
+import Loading from '../components/Loading.jsx';
+import EmptyState from '../components/EmptyState.jsx';
 import ImageButton from '../components/ImageButton.jsx';
 
 function GroupCover({ group, className = 'h-24' }) {
@@ -67,8 +69,8 @@ export default function Groups() {
 
       <input className="input" placeholder="🔍 Buscar grupos..." value={q} onChange={(e) => setQ(e.target.value)} />
 
-      {groups === null && <p className="text-careca/60">Carregando...</p>}
-      {groups?.length === 0 && <p className="text-careca/60 text-center py-8">Nenhum grupo encontrado. Que tal criar o primeiro?</p>}
+      {groups === null && <Loading />}
+      {groups?.length === 0 && <EmptyState>Nenhum grupo encontrado. Que tal criar o primeiro?</EmptyState>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {groups?.map((g) => (
           <Link key={g.id} to={`/grupos/${g.id}`} className="card !p-0 overflow-hidden hover:-translate-y-0.5 transition">

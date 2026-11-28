@@ -4,6 +4,7 @@ import { api } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { timeAgo } from '../utils/format.js';
 import Avatar from './Avatar.jsx';
+import Loading from './Loading.jsx';
 
 export default function Comments({ postId, onCountChange }) {
   const { user, isAdmin } = useAuth();
@@ -38,7 +39,7 @@ export default function Comments({ postId, onCountChange }) {
 
   return (
     <div className="mt-3 pt-3 border-t-2 border-dashed border-careca/20 flex flex-col gap-3">
-      {comments === null && <p className="text-sm text-careca/60">Carregando...</p>}
+      {comments === null && <Loading small />}
       {comments?.length === 0 && <p className="text-sm text-careca/60">Nenhum comentário. Seja o primeiro a brilhar!</p>}
       {comments?.map((c) => (
         <div key={c.id} className="flex gap-2 text-sm">

@@ -8,6 +8,7 @@ import * as groups from '../controllers/groupController.js';
 import * as chat from '../controllers/chatController.js';
 import * as admin from '../controllers/adminController.js';
 import { upload } from '../controllers/uploadController.js';
+import * as ranking from '../controllers/rankingController.js';
 
 const router = Router();
 
@@ -28,8 +29,12 @@ router.get('/users/recommendations', requireAuth, h(users.recommendations));
 router.put('/users/me', requireAuth, h(users.updateProfile));
 router.get('/users/:id', optionalAuth, h(users.getProfile));
 router.get('/users/:id/posts', optionalAuth, h(posts.listUserPosts));
+router.get('/users/:id/badges', requireAuth, h(ranking.userBadges));
 router.post('/users/:id/follow', requireAuth, h(users.follow));
 router.delete('/users/:id/follow', requireAuth, h(users.unfollow));
+
+// Ranking da careca mais brilhante
+router.get('/ranking', requireAuth, h(ranking.ranking));
 
 // Feed / posts
 router.get('/posts', optionalAuth, h(posts.listFeed));

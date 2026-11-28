@@ -12,6 +12,7 @@ export default function Navbar() {
   const links = [
     { to: '/feed', label: 'Feed' },
     { to: '/grupos', label: 'Grupos' },
+    { to: '/ranking', label: 'Ranking' },
     { to: '/chat', label: 'Chat' },
     ...(isAdmin ? [{ to: '/admin', label: 'Admin' }] : []),
   ];
