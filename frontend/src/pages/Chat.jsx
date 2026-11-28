@@ -135,7 +135,7 @@ function Conversation({ userId, onSent }) {
           return (
             <div key={m.id} className={`max-w-[80%] ${mine ? 'self-end' : 'self-start'}`}>
               <div className={`rounded-2xl px-3 py-2 border-2 border-careca break-words whitespace-pre-line
-                ${mine ? 'bg-brilho rounded-br-sm' : 'bg-white rounded-bl-sm'}`}>
+                ${mine ? 'bg-brilho rounded-br-sm' : 'bg-superficie rounded-bl-sm'}`}>
                 {m.content}
               </div>
               <p className={`text-[10px] text-careca/50 mt-0.5 ${mine ? 'text-right' : ''}`}>

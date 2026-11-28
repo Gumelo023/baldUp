@@ -8,7 +8,7 @@ import ImageButton from '../components/ImageButton.jsx';
 function GroupCover({ group, className = 'h-24' }) {
   return group.cover_url
     ? <img src={group.cover_url} alt="" className={`w-full object-cover ${className}`} />
-    : <div className={`w-full bg-careca grid place-items-center text-4xl ${className}`}>🥚</div>;
+    : <div className={`tinta-fixa w-full bg-careca grid place-items-center text-4xl ${className}`}>🥚</div>;
 }
 export { GroupCover };
 
