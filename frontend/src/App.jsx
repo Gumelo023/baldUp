@@ -5,6 +5,8 @@ import { useAuth } from './context/AuthContext.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import ForgotPassword from './pages/ForgotPassword.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
 import Feed from './pages/Feed.jsx';
 import Profile from './pages/Profile.jsx';
 import EditProfile from './pages/EditProfile.jsx';
@@ -28,6 +30,8 @@ export default function App() {
           <Route path="/" element={user ? <Navigate to="/feed" replace /> : <Home />} />
           <Route path="/entrar" element={<Login />} />
           <Route path="/cadastro" element={<Register />} />
+          <Route path="/esqueci-senha" element={<ForgotPassword />} />
+          <Route path="/redefinir-senha" element={<ResetPassword />} />
           <Route path="/feed" element={priv(<Feed />)} />
           <Route path="/perfil/editar" element={priv(<EditProfile />)} />
           <Route path="/perfil/:id" element={priv(<Profile />)} />
