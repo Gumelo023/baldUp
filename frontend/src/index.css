@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-creme text-careca font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition active:scale-95;
+  }
+  .btn-brilho {
+    @apply btn bg-brilho text-careca hover:bg-brilho-claro shadow-[0_4px_0_#111111];
+  }
+  .btn-ghost {
+    @apply btn border-2 border-careca hover:bg-careca hover:text-creme;
+  }
+  .card {
+    @apply rounded-2xl border-2 border-careca bg-white p-4 shadow-[4px_4px_0_#111111];
+  }
+  .input {
+    @apply w-full rounded-xl border-2 border-careca bg-white px-4 py-2.5 outline-none focus:ring-4 focus:ring-brilho/50;
+  }
+}

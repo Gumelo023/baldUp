@@ -1,0 +1,26 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      // Paleta "Brilho Polido"
+      colors: {
+        brilho: { DEFAULT: '#F5B700', claro: '#FFD54D', escuro: '#C99600' },
+        careca: { DEFAULT: '#111111', 700: '#2A2A2A' },
+        creme: '#FFF8E7',
+      },
+      fontFamily: {
+        display: ['"Baloo 2"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      keyframes: {
+        reluz: {
+          '0%, 100%': { opacity: '0.4', transform: 'scale(0.9) rotate(0deg)' },
+          '50%': { opacity: '1', transform: 'scale(1.15) rotate(20deg)' },
+        },
+      },
+      animation: { reluz: 'reluz 2.4s ease-in-out infinite' },
+    },
+  },
+  plugins: [],
+};
