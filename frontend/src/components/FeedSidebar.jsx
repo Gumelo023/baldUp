@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { PREFS } from '../utils/format.js';
 import Avatar from './Avatar.jsx';
 import Recommendations from './Recommendations.jsx';
+import Anuncio from './Anuncio.jsx';
 
 const DICAS = [
   'Protetor solar no topo da cabeça não é vaidade, é sobrevivência. 🧴',
@@ -76,13 +77,14 @@ function TopSemana() {
   );
 }
 
-export default function FeedSidebar() {
+export default function FeedSidebar({ anuncio }) {
   const [dica] = useState(() => DICAS[Math.floor(Math.random() * DICAS.length)]);
   return (
     <div className="flex flex-col gap-4">
       <MeuCartao />
       <TopSemana />
       <Recommendations />
+      {anuncio && <Anuncio anuncio={anuncio} variante="lateral" />}
       <section className="rounded-3xl p-4 tinta-fixa bg-noite text-luz relative overflow-hidden reflexo">
         <span className="absolute -right-3 -top-3 text-6xl opacity-20 rotate-12" aria-hidden="true">💡</span>
         <p className="text-xs uppercase tracking-wider text-brilho font-bold mb-1">Dica do dia</p>

@@ -1,24 +1,19 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LogOut, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import Logo from '../components/Logo.jsx';
 import Avatar from '../components/Avatar.jsx';
 import NotificationBell from '../components/NotificationBell.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
+import LogoutButton from '../components/LogoutButton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCompose } from '../context/ComposeContext.jsx';
 import { navItems } from './navItems.js';
 
 // Menu lateral fixo (computador e tablet). Em telas médias vira só ícones.
 export default function Sidebar() {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isAdmin } = useAuth();
   const abrirCompose = useCompose();
-  const navigate = useNavigate();
-
-  function sair() {
-    logout();
-    navigate('/');
-  }
 
   const item = (compacto) => ({ isActive }) =>
     `group relative flex items-center gap-4 rounded-2xl p-3 transition hover:bg-careca/[0.06] ${compacto ? 'justify-center' : ''} ${isActive ? 'font-bold' : 'font-medium'}`;
@@ -70,10 +65,7 @@ export default function Sidebar() {
 
       <div className="mt-auto flex flex-col gap-1 pt-6">
         <ThemeToggle variante="sidebar" compacto={compacto} />
-        <button onClick={sair} title="Sair"
-          className={`flex items-center gap-4 rounded-2xl p-3 font-medium text-careca/70 transition hover:bg-red-500/10 hover:text-red-600 ${compacto ? 'justify-center' : ''}`}>
-          <LogOut size={24} /> {!compacto && <span className="text-[15px]">Sair</span>}
-        </button>
+        <LogoutButton variante="sidebar" compacto={compacto} />
       </div>
     </>
   );

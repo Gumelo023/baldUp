@@ -6,6 +6,7 @@ import { api } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { PREFS, tempoDeCareca } from '../utils/format.js';
 import Avatar from '../components/Avatar.jsx';
+import LogoutButton from '../components/LogoutButton.jsx';
 import FollowButton from '../components/FollowButton.jsx';
 import PostCard from '../components/PostCard.jsx';
 import ReportButton from '../components/ReportButton.jsx';
@@ -87,7 +88,10 @@ export default function Profile() {
             </div>
             <div className="flex gap-2 justify-center sm:pb-2">
               {isMe ? (
-                <Link to="/perfil/editar" className="btn-ghost"><Pencil size={16} /> Editar perfil</Link>
+                <>
+                  <Link to="/perfil/editar" className="btn-ghost"><Pencil size={16} /> Editar perfil</Link>
+                  <LogoutButton variante="botao" />
+                </>
               ) : (
                 <>
                   <FollowButton key={user.id} userId={user.id} initial={user.is_following}
