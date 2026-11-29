@@ -5,6 +5,7 @@ import Logo from '../components/Logo.jsx';
 import Avatar from '../components/Avatar.jsx';
 import NotificationBell from '../components/NotificationBell.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
+import LogoutButton from '../components/LogoutButton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCompose } from '../context/ComposeContext.jsx';
 
@@ -19,6 +20,7 @@ export function MobileTopBar() {
         </Link>
         <ThemeToggle />
         <NotificationBell />
+        <LogoutButton />
       </div>
     </header>
   );

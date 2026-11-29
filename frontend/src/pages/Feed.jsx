@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../services/api.js';
 import PostCard from '../components/PostCard.jsx';
@@ -8,7 +8,12 @@ import FeedSidebar from '../components/FeedSidebar.jsx';
 import Recommendations from '../components/Recommendations.jsx';
 import Loading from '../components/Loading.jsx';
 import EmptyState from '../components/EmptyState.jsx';
+import Anuncio from '../components/Anuncio.jsx';
+import { ANUNCIOS, embaralhar } from '../utils/anuncios.js';
 import { NOVO_POST } from '../context/ComposeContext.jsx';
+
+// Um anúncio de mentirinha a cada tantos posts
+const POSTS_POR_ANUNCIO = 4;
 
 const ABAS = [
   { id: 'todos', label: 'Para você' },
@@ -35,6 +40,7 @@ export default function Feed() {
   const [destaques, setDestaques] = useState(null);
   const [tab, setTab] = useState('todos');
   const [error, setError] = useState('');
+  const [anuncios] = useState(() => embaralhar(ANUNCIOS));
 
   useEffect(() => {
     setPosts(null);
@@ -85,16 +91,26 @@ export default function Feed() {
             </EmptyState>
           </div>
         )}
-        {posts?.map((p) => (
-          <PostCard key={p.id} post={p} onDeleted={(id) => setPosts((list) => list.filter((x) => x.id !== id))} />
-        ))}
+        {posts?.map((p, i) => {
+          const temAnuncio = (i + 1) % POSTS_POR_ANUNCIO === 0;
+          // O primeiro anúncio da lista fica na coluna da direita; o feed usa os outros
+          const anuncio = anuncios[1 + (((i + 1) / POSTS_POR_ANUNCIO - 1) % (anuncios.length - 1))];
+          return (
+            <Fragment key={p.id}>
+              <PostCard post={p} onDeleted={(id) => setPosts((list) => list.filter((x) => x.id !== id))} />
+              {temAnuncio && <Anuncio key={`anuncio-${i}`} anuncio={anuncio} />}
+            </Fragment>
+          );
+        })}
+        {/* Feed curtinho: mostra um anúncio no fim pra ninguém ficar sem propaganda */}
+        {posts?.length > 0 && posts.length < POSTS_POR_ANUNCIO && <Anuncio anuncio={anuncios[1]} />}
 
         {/* No celular as recomendações aparecem no fim do feed */}
         <div className="lg:hidden"><Recommendations /></div>
       </section>
 
       <div className="hidden lg:block">
-        <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto sem-barra pb-4"><FeedSidebar /></div>
+        <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto sem-barra pb-4"><FeedSidebar anuncio={anuncios[0]} /></div>
       </div>
     </div>
   );
