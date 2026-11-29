@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { api } from '../services/api.js';
 import Loading from './Loading.jsx';
 
@@ -23,9 +24,9 @@ export default function Badges({ userId, isMe }) {
 
   return (
     <section className="card">
-      <div className="flex items-baseline justify-between gap-2 mb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
         <h2 className="text-xl font-bold">🏅 Selos e conquistas</h2>
-        <span className="text-sm font-semibold">{data.earned}/{data.badges.length} · ✨ {data.brilhos} brilhos</span>
+        <span className="text-sm font-semibold rounded-full bg-brilho/15 px-3 py-1">{data.earned}/{data.badges.length} · ✨ {data.brilhos} brilhos</span>
       </div>
       {data.earned === 0 && (
         <p className="text-sm text-careca/60 mb-3">
@@ -33,23 +34,28 @@ export default function Badges({ userId, isMe }) {
         </p>
       )}
       <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {badges.map((b) => (
-          <li key={b.id} title={b.description}
-            className={`rounded-xl border-2 p-3 flex flex-col items-center text-center gap-1 ${
-              b.earned ? 'border-careca bg-brilho/25 shadow-duro-sm' : 'border-dashed border-careca/30 bg-creme'
+        {badges.map((b, i) => (
+          <motion.li key={b.id} title={b.description}
+            initial={{ opacity: 0, y: 12, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: i * 0.04 }}
+            whileHover={b.earned ? { y: -4, rotate: -1 } : { y: -2 }}
+            className={`relative rounded-2xl p-3 flex flex-col items-center text-center gap-1 overflow-hidden ${
+              b.earned ? 'bg-ouro-suave ring-1 ring-brilho/40 reflexo' : 'bg-careca/[0.03] border border-dashed border-careca/15'
             }`}>
-            <span className={`text-3xl ${b.earned ? '' : 'grayscale opacity-40'}`} aria-hidden="true">{b.emoji}</span>
+            <motion.span className={`text-4xl ${b.earned ? 'drop-shadow-[0_4px_10px_rgba(245,183,0,0.5)]' : 'grayscale opacity-35'}`}
+              whileHover={b.earned ? { scale: 1.2, rotate: [0, -10, 10, 0] } : {}} aria-hidden="true">{b.emoji}</motion.span>
             <span className={`font-bold text-sm leading-tight ${b.earned ? '' : 'text-careca/60'}`}>{b.name}</span>
-            <span className="text-xs text-careca/60 leading-snug">{b.description}</span>
+            <span className="text-xs text-careca/55 leading-snug">{b.description}</span>
             {!b.earned && (
               <div className="w-full mt-1" aria-label={`Progresso ${b.progress} de ${b.target}`}>
                 <div className="h-1.5 rounded-full bg-careca/10 overflow-hidden">
-                  <div className="h-full bg-brilho" style={{ width: `${(b.progress / b.target) * 100}%` }} />
+                  <motion.div className="h-full bg-ouro" initial={{ width: 0 }} animate={{ width: `${(b.progress / b.target) * 100}%` }}
+                    transition={{ delay: 0.3, duration: 0.8 }} />
                 </div>
                 <span className="text-[10px] text-careca/50">{b.progress}/{b.target}</span>
               </div>
             )}
-          </li>
+          </motion.li>
         ))}
       </ul>
     </section>

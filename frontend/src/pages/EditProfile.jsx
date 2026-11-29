@@ -89,8 +89,8 @@ export default function EditProfile() {
           <div className="grid grid-cols-3 gap-2">
             {Object.entries(PREFS).map(([key, p]) => (
               <label key={key}
-                className={`cursor-pointer rounded-xl border-2 border-careca p-3 text-center transition
-                  ${form.shave_preference === key ? 'bg-brilho shadow-duro-md' : 'bg-superficie hover:bg-creme'}`}>
+                className={`cursor-pointer rounded-2xl p-3 text-center transition hover:-translate-y-0.5 active:scale-95
+                  ${form.shave_preference === key ? 'bg-ouro text-noite shadow-botao' : 'bg-careca/[0.04] ring-1 ring-careca/10 hover:bg-careca/[0.08]'}`}>
                 <input type="radio" name="pref" value={key} className="sr-only"
                   checked={form.shave_preference === key} onChange={set('shave_preference')} />
                 <div className="text-2xl">{p.emoji}</div>

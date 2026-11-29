@@ -48,15 +48,20 @@ export default function GroupPage() {
   const isOwner = group.owner_id === user.id;
 
   return (
-    <div className="grid gap-6 md:grid-cols-[1fr_260px]">
+    <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_280px] max-w-[1000px] mx-auto">
       <div className="flex flex-col gap-4 min-w-0">
         <section className="card !p-0 overflow-hidden">
-          <GroupCover group={group} className="h-36 md:h-48" />
+          <GroupCover group={group} className="h-40 md:h-56" />
           <div className="p-4 flex flex-col sm:flex-row gap-3 sm:items-center">
             <div className="flex-1 min-w-0">
               <h1 className="text-2xl font-extrabold break-words">{group.name}</h1>
               <p className="text-careca/70 whitespace-pre-line">{group.description || 'Sem descrição.'}</p>
-              <p className="text-sm mt-1 font-semibold">👥 {group.members} {group.members === 1 ? 'membro' : 'membros'}</p>
+              <div className="flex items-center gap-2 mt-2">
+                <div className="flex -space-x-2">
+                  {members.slice(0, 5).map((m) => <Avatar key={m.id} user={m} size={26} className="ring-2 ring-superficie" />)}
+                </div>
+                <span className="text-sm font-semibold text-careca/70">{group.members} {group.members === 1 ? 'membro' : 'membros'}</span>
+              </div>
             </div>
             <div className="flex gap-2 items-center">
               {!isOwner && (
@@ -74,7 +79,11 @@ export default function GroupPage() {
         {group.is_member ? (
           <PostComposer groupId={group.id} onCreated={(p) => setPosts((l) => [p, ...(l || [])])} />
         ) : (
-          <p className="card text-center text-careca/70">Entre no grupo para postar aqui. 🔒</p>
+          <div className="card text-center text-careca/70 flex flex-col items-center gap-2 py-6">
+            <span className="text-3xl">🔒</span>
+            <p>Entre no grupo para postar aqui.</p>
+            {!isOwner && <button onClick={toggleMembership} className="btn-brilho !py-2">Entrar no grupo</button>}
+          </div>
         )}
 
         {posts === null && <Loading />}
@@ -84,15 +93,15 @@ export default function GroupPage() {
         ))}
       </div>
 
-      <aside className="card h-fit">
-        <h2 className="font-bold mb-3">Membros</h2>
+      <aside className="card h-fit md:sticky md:top-8">
+        <h2 className="font-bold text-lg mb-3">Membros <span className="text-careca/40 font-normal">· {members.length}</span></h2>
         <ul className="flex flex-col gap-2">
           {members.map((m) => (
             <li key={m.id}>
-              <Link to={`/perfil/${m.id}`} className="flex items-center gap-2 hover:underline">
-                <Avatar user={m} size={30} />
+              <Link to={`/perfil/${m.id}`} className="flex items-center gap-2.5 rounded-2xl p-1.5 -mx-1.5 hover:bg-careca/[0.04] transition">
+                <Avatar user={m} size={34} />
                 <span className="text-sm truncate flex-1">{m.name}</span>
-                {m.role === 'owner' && <span className="text-xs bg-brilho px-2 rounded-full">dono</span>}
+                {m.role === 'owner' && <span className="text-[10px] font-bold uppercase bg-ouro text-noite px-2 py-0.5 rounded-full">👑 dono</span>}
               </Link>
             </li>
           ))}

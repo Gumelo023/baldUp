@@ -43,11 +43,11 @@ export function NotificationItem({ n, myId, onOpen }) {
       <Link
         to={notificationLink(n, myId)}
         onClick={() => onOpen?.(n)}
-        className={`flex gap-3 items-start px-3 py-2.5 rounded-xl transition hover:bg-brilho/20 ${n.read ? '' : 'bg-brilho/10'}`}
+        className={`flex gap-3 items-start px-3 py-2.5 rounded-2xl transition hover:bg-careca/[0.05] ${n.read ? '' : 'bg-brilho/10'}`}
       >
         <div className="relative">
           <Avatar user={{ name: n.actor_name, avatar_url: n.actor_avatar }} size={40} />
-          <span className="absolute -bottom-1 -right-1 text-sm leading-none bg-superficie rounded-full p-0.5 border border-careca">
+          <span className="absolute -bottom-1 -right-1 text-sm leading-none bg-superficie rounded-full p-0.5 shadow-duro-sm">
             {emoji}
           </span>
         </div>
@@ -58,7 +58,7 @@ export function NotificationItem({ n, myId, onOpen }) {
           {quote && <p className="text-careca/60 truncate">“{quote}”</p>}
           <p className="text-xs text-careca/50 mt-0.5">{timeAgo(n.created_at)}</p>
         </div>
-        {!n.read && <span className="mt-2 w-2.5 h-2.5 rounded-full bg-brilho border border-careca shrink-0" aria-label="Não lida" />}
+        {!n.read && <span className="mt-2 w-2.5 h-2.5 rounded-full bg-brilho ring-4 ring-brilho/20 shrink-0" aria-label="Não lida" />}
       </Link>
     </li>
   );

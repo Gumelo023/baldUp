@@ -1,14 +1,19 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check, UserPlus } from 'lucide-react';
 import { api } from '../services/api.js';
+import { brilhar } from '../utils/efeitos.js';
 
 export default function FollowButton({ userId, initial = false, onChange, small = false }) {
   const [following, setFollowing] = useState(initial);
   const [busy, setBusy] = useState(false);
+  const btn = useRef(null);
 
   async function toggle() {
     setBusy(true);
     try {
       const r = await api(`/users/${userId}/follow`, { method: following ? 'DELETE' : 'POST' });
+      if (r.following) brilhar(btn.current, { particulas: 18, espalhar: 50 });
       setFollowing(r.following);
       onChange?.(r.following);
     } finally {
@@ -16,10 +21,12 @@ export default function FollowButton({ userId, initial = false, onChange, small 
     }
   }
 
-  const size = small ? '!px-3 !py-1 text-sm' : '';
+  const size = small ? '!px-3 !py-1.5 text-xs' : '';
   return (
-    <button onClick={toggle} disabled={busy} className={`${following ? 'btn-ghost' : 'btn-brilho'} ${size}`}>
+    <motion.button ref={btn} onClick={toggle} disabled={busy} whileTap={{ scale: 0.9 }} layout
+      className={`${following ? 'btn-ghost' : 'btn-brilho'} ${size}`}>
+      {following ? <Check size={small ? 14 : 16} /> : <UserPlus size={small ? 14 : 16} />}
       {following ? 'Seguindo' : 'Seguir'}
-    </button>
+    </motion.button>
   );
 }

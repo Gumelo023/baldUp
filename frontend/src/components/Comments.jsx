@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { SendHorizontal } from 'lucide-react';
 import { api } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { timeAgo } from '../utils/format.js';
@@ -38,28 +40,39 @@ export default function Comments({ postId, onCountChange }) {
   }
 
   return (
-    <div className="mt-3 pt-3 border-t-2 border-dashed border-careca/20 flex flex-col gap-3">
+    <div className="pt-2 pb-4 flex flex-col gap-3">
       {comments === null && <Loading small />}
-      {comments?.length === 0 && <p className="text-sm text-careca/60">Nenhum comentário. Seja o primeiro a brilhar!</p>}
-      {comments?.map((c) => (
-        <div key={c.id} className="flex gap-2 text-sm">
-          <Avatar user={c} size={28} />
-          <div className="bg-creme rounded-xl px-3 py-2 flex-1 min-w-0">
-            <div className="flex items-baseline gap-2">
-              <Link to={`/perfil/${c.author_id}`} className="font-semibold hover:underline">{c.author_name}</Link>
-              <span className="text-xs text-careca/50">{timeAgo(c.created_at)}</span>
-              {(c.author_id === user.id || isAdmin) && (
-                <button onClick={() => remove(c.id)} className="ml-auto text-xs text-careca/50 hover:text-red-600">apagar</button>
-              )}
+      {comments?.length === 0 && <p className="text-sm text-careca/50 text-center">Nenhum comentário. Seja o primeiro a brilhar!</p>}
+      <AnimatePresence initial={false}>
+        {comments?.map((c) => (
+          <motion.div key={c.id} layout initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, height: 0 }}
+            className="flex gap-2 text-sm group">
+            <Link to={`/perfil/${c.author_id}`}><Avatar user={c} size={32} /></Link>
+            <div className="min-w-0 flex-1">
+              <div className="bg-careca/[0.05] rounded-2xl rounded-tl-md px-3.5 py-2 w-fit max-w-full">
+                <Link to={`/perfil/${c.author_id}`} className="font-semibold hover:underline">{c.author_name}</Link>
+                <p className="break-words whitespace-pre-line">{c.content}</p>
+              </div>
+              <div className="flex gap-3 px-2 mt-0.5 text-xs text-careca/50">
+                <span>{timeAgo(c.created_at)}</span>
+                {(c.author_id === user.id || isAdmin) && (
+                  <button onClick={() => remove(c.id)} className="font-semibold hover:text-red-600">apagar</button>
+                )}
+              </div>
             </div>
-            <p className="break-words whitespace-pre-line">{c.content}</p>
-          </div>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+      <form onSubmit={send} className="flex gap-2 items-center">
+        <Avatar user={user} size={32} />
+        <div className="relative flex-1">
+          <input className="input !rounded-full !py-2 !pr-11 text-sm" placeholder="Escreva um comentário..." maxLength={1000}
+            value={text} onChange={(e) => setText(e.target.value)} />
+          <button disabled={!text.trim()} aria-label="Enviar comentário"
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center rounded-full bg-ouro text-noite disabled:opacity-0 transition">
+            <SendHorizontal size={16} />
+          </button>
         </div>
-      ))}
-      <form onSubmit={send} className="flex gap-2">
-        <input className="input !py-1.5 text-sm" placeholder="Escreva um comentário..." maxLength={1000}
-          value={text} onChange={(e) => setText(e.target.value)} />
-        <button className="btn-brilho !px-4 !py-1.5 text-sm" disabled={!text.trim()}>Enviar</button>
       </form>
       {error && <p className="text-red-600 text-sm">{error}</p>}
     </div>

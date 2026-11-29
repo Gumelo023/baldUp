@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api.js';
+import AuthLayout from '../components/AuthLayout.jsx';
 import Loading from '../components/Loading.jsx';
 
 export default function ResetPassword() {
@@ -41,7 +42,7 @@ export default function ResetPassword() {
   if (status === 'checking') return <Loading />;
 
   return (
-    <section className="max-w-md mx-auto card mt-6">
+    <AuthLayout>
       <h1 className="text-3xl font-extrabold mb-1">Nova senha</h1>
 
       {status === 'invalid' && (
@@ -75,6 +76,6 @@ export default function ResetPassword() {
           </form>
         </>
       )}
-    </section>
+    </AuthLayout>
   );
 }
