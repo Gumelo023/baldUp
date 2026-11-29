@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import AuthLayout from '../components/AuthLayout.jsx';
 
 export default function Register() {
   const { user, register } = useAuth();
@@ -27,8 +28,8 @@ export default function Register() {
   }
 
   return (
-    <section className="max-w-md mx-auto card mt-6">
-      <h1 className="text-3xl font-extrabold mb-1">Criar conta</h1>
+    <AuthLayout>
+      <h1 className="text-4xl font-extrabold mb-1">Criar conta</h1>
       <p className="text-careca/70 mb-6">Cabelo não é requisito. Muito pelo contrário. 😄</p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input className="input" placeholder="Nome" required value={form.name} onChange={set('name')} autoComplete="name" />
@@ -36,11 +37,11 @@ export default function Register() {
         <input className="input" type="password" placeholder="Senha (mín. 6)" minLength={6} required
           value={form.password} onChange={set('password')} autoComplete="new-password" />
         {error && <p className="text-red-600 text-sm">{error}</p>}
-        <button className="btn-brilho" disabled={sending}>{sending ? 'Criando...' : 'Cadastrar'}</button>
+        <button className="btn-brilho !py-3 text-base mt-1" disabled={sending}>{sending ? 'Criando...' : 'Cadastrar'}</button>
       </form>
       <p className="text-sm mt-4 text-center">
-        Já tem conta? <Link to="/entrar" className="font-semibold underline">Entrar</Link>
+        Já tem conta? <Link to="/entrar" className="font-semibold text-brilho-escuro dark:text-brilho hover:underline">Entrar</Link>
       </p>
-    </section>
+    </AuthLayout>
   );
 }

@@ -1,49 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Bell } from 'lucide-react';
 import { api } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useUnread, setUnread, refreshNotifications, NOTIF_EVENT } from '../hooks/useUnread.js';
 import { NotificationItem, EmptyNotifications } from './NotificationList.jsx';
 
-const POLL_MS = 20000;
-export const NOTIF_EVENT = 'baldup:notificacoes';
+export { refreshNotifications, NOTIF_EVENT };
 
-// Avisa o sininho que algo mudou (ex.: página de notificações marcou como lida)
-export function refreshNotifications() {
-  window.dispatchEvent(new Event(NOTIF_EVENT));
-}
-
-export default function NotificationBell() {
+// Sininho de notificações.
+// variante "icone": botão redondo (barra do celular). "sidebar": item do menu lateral, painel abre ao lado.
+export default function NotificationBell({ variante = 'icone', compacto = false }) {
   const { user } = useAuth();
-  const [unread, setUnread] = useState(0);
+  const unread = useUnread();
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState(null);
   const [error, setError] = useState('');
   const boxRef = useRef(null);
 
-  const loadCount = useCallback(() => {
-    api('/notifications/unread-count').then((d) => setUnread(d.unread)).catch(() => {});
-  }, []);
-
   const loadList = useCallback(() => {
     setError('');
-    api('/notifications?limit=10')
-      .then(setItems)
-      .catch((e) => setError(e.message));
+    api('/notifications?limit=10').then(setItems).catch((e) => setError(e.message));
   }, []);
-
-  // Atualização periódica do contador (pausa com a aba escondida)
-  useEffect(() => {
-    loadCount();
-    const timer = setInterval(() => { if (!document.hidden) loadCount(); }, POLL_MS);
-    const onVisible = () => { if (!document.hidden) loadCount(); };
-    document.addEventListener('visibilitychange', onVisible);
-    window.addEventListener(NOTIF_EVENT, loadCount);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener('visibilitychange', onVisible);
-      window.removeEventListener(NOTIF_EVENT, loadCount);
-    };
-  }, [loadCount]);
 
   // Se chegou coisa nova com o painel aberto, recarrega a lista
   useEffect(() => { if (open) loadList(); }, [open, unread, loadList]);
@@ -76,49 +55,73 @@ export default function NotificationBell() {
   }
 
   const badge = unread > 99 ? '99+' : unread;
+  const sidebar = variante === 'sidebar';
+
+  const contador = unread > 0 && (
+    <motion.span
+      key={badge}
+      initial={{ scale: 0.4 }}
+      animate={{ scale: 1 }}
+      className="absolute -top-1 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold grid place-items-center ring-2 ring-superficie"
+    >
+      {badge}
+    </motion.span>
+  );
 
   return (
     <div className="relative" ref={boxRef}>
       <button
         onClick={() => setOpen(!open)}
-        className={`relative w-10 h-10 grid place-items-center rounded-full text-xl transition hover:bg-creme/10 ${open ? 'bg-creme/10' : ''}`}
+        className={sidebar
+          ? `group w-full flex items-center gap-4 rounded-2xl p-3 transition hover:bg-careca/[0.06] ${open ? 'bg-careca/[0.06] font-bold' : 'font-medium'} ${compacto ? 'justify-center' : ''}`
+          : `relative w-10 h-10 grid place-items-center rounded-full transition hover:bg-careca/[0.08] ${open ? 'bg-careca/[0.08]' : ''}`}
         aria-label={unread ? `Notificações: ${unread} não lidas` : 'Notificações'}
         aria-expanded={open}
       >
-        <span className={unread ? 'inline-block animate-[sininho_1s_ease-in-out_2]' : ''}>🔔</span>
-        {unread > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 px-1 rounded-full bg-brilho text-careca text-xs font-bold grid place-items-center border-2 border-careca">
-            {badge}
-          </span>
-        )}
+        <span className={`relative inline-grid place-items-center ${sidebar ? 'transition group-hover:scale-110' : ''}`}>
+          <Bell size={sidebar ? 26 : 22} strokeWidth={open ? 2.5 : 2}
+            className={unread ? 'animate-[sininho_1s_ease-in-out_2] origin-top' : ''} />
+          {contador}
+        </span>
+        {sidebar && !compacto && <span className="text-[15px]">Notificações</span>}
       </button>
 
-      {open && (
-        <div className="fixed left-2 right-2 top-16 md:absolute md:left-auto md:right-0 md:top-12 md:w-96 card !p-2 text-careca z-30">
-          <div className="flex items-center justify-between px-2 pb-2 border-b-2 border-careca/10">
-            <h2 className="font-display font-bold text-lg">Notificações ✨</h2>
-            {unread > 0 && (
-              <button onClick={readAll} className="text-xs font-semibold hover:text-brilho-escuro">
-                Marcar todas como lidas
-              </button>
-            )}
-          </div>
-          <div className="max-h-[60vh] overflow-y-auto py-1">
-            {error && <p className="text-sm text-red-600 p-3">{error}</p>}
-            {!error && items === null && <p className="text-sm p-3 text-center">Polindo as notificações... ✨</p>}
-            {items?.length === 0 && <EmptyNotifications />}
-            {items?.length > 0 && (
-              <ul className="flex flex-col gap-0.5">
-                {items.map((n) => <NotificationItem key={n.id} n={n} myId={user.id} onOpen={openItem} />)}
-              </ul>
-            )}
-          </div>
-          <Link to="/notificacoes" onClick={() => setOpen(false)}
-            className="block text-center text-sm font-semibold pt-2 border-t-2 border-careca/10 hover:text-brilho-escuro">
-            Ver todas
-          </Link>
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: sidebar ? 0 : -8, x: sidebar ? -8 : 0, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+            className={`card !p-2 !shadow-flutua text-careca z-50 ${sidebar
+              ? 'fixed top-4 bottom-4 w-[380px] flex flex-col ' + (compacto ? 'left-24' : 'left-[17rem]')
+              : 'fixed left-2 right-2 top-16 md:absolute md:left-auto md:right-0 md:top-12 md:w-96'}`}
+          >
+            <div className="flex items-center justify-between px-3 py-2">
+              <h2 className="font-display font-bold text-xl">Notificações ✨</h2>
+              {unread > 0 && (
+                <button onClick={readAll} className="text-xs font-semibold text-brilho-escuro hover:underline">
+                  Marcar todas como lidas
+                </button>
+              )}
+            </div>
+            <div className={`overflow-y-auto py-1 ${sidebar ? 'flex-1' : 'max-h-[60vh]'}`}>
+              {error && <p className="text-sm text-red-600 p-3">{error}</p>}
+              {!error && items === null && <p className="text-sm p-3 text-center">Polindo as notificações... ✨</p>}
+              {items?.length === 0 && <EmptyNotifications />}
+              {items?.length > 0 && (
+                <ul className="flex flex-col gap-0.5">
+                  {items.map((n) => <NotificationItem key={n.id} n={n} myId={user.id} onOpen={openItem} />)}
+                </ul>
+              )}
+            </div>
+            <Link to="/notificacoes" onClick={() => setOpen(false)}
+              className="block text-center text-sm font-semibold py-2.5 mt-1 rounded-2xl hover:bg-careca/[0.05]">
+              Ver todas
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

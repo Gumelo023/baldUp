@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api.js';
+import AuthLayout from '../components/AuthLayout.jsx';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -23,7 +24,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <section className="max-w-md mx-auto card mt-6">
+    <AuthLayout>
       <h1 className="text-3xl font-extrabold mb-1">Esqueci minha senha</h1>
       {done ? (
         <>
@@ -43,10 +44,10 @@ export default function ForgotPassword() {
             <button className="btn-brilho" disabled={sending}>{sending ? 'Polindo o link...' : 'Enviar link'}</button>
           </form>
           <p className="text-sm mt-4 text-center">
-            Lembrou? <Link to="/entrar" className="font-semibold underline">Entrar</Link>
+            Lembrou? <Link to="/entrar" className="font-semibold text-brilho-escuro dark:text-brilho hover:underline">Entrar</Link>
           </p>
         </>
       )}
-    </section>
+    </AuthLayout>
   );
 }

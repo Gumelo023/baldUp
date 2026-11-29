@@ -1,12 +1,19 @@
 import { useState } from 'react';
+import { Flag } from 'lucide-react';
 import { api } from '../services/api.js';
 
-// Denunciar post, comentário, usuário ou grupo
-export default function ReportButton({ type, id, className = '' }) {
-  const [open, setOpen] = useState(false);
+// Denunciar post, comentário, usuário ou grupo.
+// "comecarAberto" já mostra o formulário (usado pelo menu "..." do post).
+export default function ReportButton({ type, id, className = '', comecarAberto = false, onFechar }) {
+  const [open, setOpen] = useState(comecarAberto);
   const [reason, setReason] = useState('');
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
+
+  function fechar() {
+    setOpen(false);
+    onFechar?.();
+  }
 
   async function send(e) {
     e.preventDefault();
@@ -19,11 +26,11 @@ export default function ReportButton({ type, id, className = '' }) {
     }
   }
 
-  if (done) return <span className={`text-xs text-careca/50 ${className}`}>Denúncia enviada ✓</span>;
+  if (done) return <span className={`text-xs text-careca/50 ${className}`}>Denúncia enviada ✓ Valeu por manter o baldUp brilhando.</span>;
   if (!open) {
     return (
-      <button onClick={() => setOpen(true)} className={`text-xs text-careca/50 hover:text-red-600 ${className}`}>
-        denunciar
+      <button onClick={() => setOpen(true)} className={`inline-flex items-center gap-1 text-xs text-careca/50 hover:text-red-600 ${className}`}>
+        <Flag size={12} /> denunciar
       </button>
     );
   }
@@ -33,7 +40,7 @@ export default function ReportButton({ type, id, className = '' }) {
         value={reason} onChange={(e) => setReason(e.target.value)} />
       <div className="flex gap-2">
         <button className="btn-brilho !px-3 !py-1 text-sm">Enviar</button>
-        <button type="button" onClick={() => setOpen(false)} className="btn-ghost !px-3 !py-1 text-sm">Cancelar</button>
+        <button type="button" onClick={fechar} className="btn-ghost !px-3 !py-1 text-sm">Cancelar</button>
       </div>
       {error && <p className="text-red-600 text-xs">{error}</p>}
     </form>

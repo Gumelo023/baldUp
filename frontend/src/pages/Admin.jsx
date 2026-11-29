@@ -59,7 +59,7 @@ function Reports() {
       {reports?.length === 0 && <p className="text-careca/60">Nada por aqui. Moderação brilhando! ✨</p>}
       <ul className="flex flex-col gap-3">
         {reports?.map((r) => (
-          <li key={r.id} className="rounded-xl border-2 border-careca p-3 flex flex-col gap-2">
+          <li key={r.id} className="rounded-2xl bg-careca/[0.03] ring-1 ring-careca/10 p-4 flex flex-col gap-2">
             <div className="flex flex-wrap gap-2 items-baseline text-sm">
               <span className="bg-careca text-creme px-2 rounded-full text-xs">{TYPE_LABELS[r.target_type]} #{r.target_id}</span>
               <span>denunciado por <Link to={`/perfil/${r.reporter_id}`} className="font-semibold underline">{r.reporter_name}</Link></span>
