@@ -36,7 +36,7 @@ export async function forgotPassword(req, res) {
     [user.id, hashToken(token), EXPIRES_MINUTES]
   );
 
-  const frontend = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+  const frontend = (process.env.FRONTEND_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173').split(',')[0].replace(/\/$/, '');
   const link = `${frontend}/redefinir-senha?token=${token}`;
   const firstName = user.name.split(' ')[0];
 

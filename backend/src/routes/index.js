@@ -28,7 +28,7 @@ router.get('/auth/reset-password', h(passwordReset.checkResetToken));
 router.post('/auth/reset-password', h(passwordReset.resetPassword));
 
 // Upload de imagens (avatar, posts, capa de grupo)
-router.post('/upload', requireAuth, uploadImage, upload);
+router.post('/upload', requireAuth, uploadImage, h(upload));
 
 // Usuários / perfil
 router.get('/users', h(users.searchUsers));

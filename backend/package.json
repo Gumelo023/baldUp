@@ -19,5 +19,8 @@
     "multer": "^2.5.0",
     "mysql2": "^3.11.4",
     "nodemailer": "^6.10.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

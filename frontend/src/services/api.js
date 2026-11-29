@@ -1,5 +1,6 @@
 // Cliente simples para a API do baldUp
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+// Online o site e a API ficam no mesmo endereço, então basta "/api".
+const BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:3001/api');
 
 export function getToken() {
   try { return localStorage.getItem('baldup_token'); } catch { return null; }

@@ -169,3 +169,11 @@ CREATE TABLE IF NOT EXISTS password_resets (
   UNIQUE INDEX idx_reset_token (token_hash),
   INDEX idx_reset_user (user_id, created_at)
 );
+
+-- ---------- Imagens guardadas no banco (UPLOAD_STORAGE=db, usado online) ----------
+CREATE TABLE IF NOT EXISTS uploads (
+  filename   VARCHAR(64) PRIMARY KEY,
+  mime       VARCHAR(40) NOT NULL,
+  data       MEDIUMBLOB NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
