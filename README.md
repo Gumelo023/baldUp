@@ -53,6 +53,10 @@ baldUp/
         └── routes/      # rotas da API
 ```
 
+## 🌐 Online
+
+Quer colocar no ar? Veja o passo a passo em [DEPLOY.md](DEPLOY.md) (Render + TiDB Cloud, tudo grátis).
+
 ## 🚀 Como rodar
 
 ### Pré-requisitos
